@@ -11,6 +11,8 @@ package:
     - yarn-error.log*
 
 provider:
+  deploymentBucket:
+    blockPublicAccess: true
   environment:
     COGNITO_REDIRECT_URI: ${env:COGNITO_REDIRECT_URI}
     GITHUB_CLIENT_ID: ${self:custom.githubClientId}
