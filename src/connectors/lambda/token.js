@@ -17,7 +17,7 @@ const parseBody = event => {
   return {};
 };
 
-module.exports.handler = (event, context, callback) => {
+module.exports.handler = event => new Promise(resolve => {
   const body = parseBody(event);
   const query = event.queryStringParameters || {};
 
@@ -36,7 +36,7 @@ module.exports.handler = (event, context, callback) => {
 
   logger.debug("redirectUri", redirectUri);
 
-  controllers(responder(callback)).token(
+  controllers(responder(resolve)).token(
     code,
     state,
     auth.getIssuer(
@@ -45,4 +45,4 @@ module.exports.handler = (event, context, callback) => {
     ),
     redirectUri
   );
-};
+});

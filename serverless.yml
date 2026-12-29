@@ -11,6 +11,8 @@ package:
     - yarn-error.log*
 
 provider:
+  deploymentBucket:
+    blockPublicAccess: true
   environment:
     COGNITO_REDIRECT_URI: ${env:COGNITO_REDIRECT_URI}
     GITHUB_CLIENT_ID: ${self:custom.githubClientId}
@@ -32,7 +34,7 @@ provider:
             - "table/${self:service}-${self:custom.stage}-*"
   name: aws
   region: us-east-1
-  runtime: nodejs10.x
+  runtime: nodejs24.x
   stage: dev
 
 custom:
