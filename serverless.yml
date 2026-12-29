@@ -34,7 +34,7 @@ provider:
             - "table/${self:service}-${self:custom.stage}-*"
   name: aws
   region: us-east-1
-  runtime: nodejs10.x
+  runtime: nodejs24.x
   stage: dev
 
 custom:
@@ -50,7 +50,7 @@ custom:
   lambda:
     provisionedConcurrency:
       production: 1
-      staging: 1
+      staging: 0
       dev: 0
   stage: ${opt:stage, self:provider.stage}
   webpack:

@@ -3,7 +3,6 @@ const path = require('path');
 
 module.exports = {
   entry: slsw.lib.entries,
-  externals: ['aws-sdk'],
   target: 'node',
   mode: slsw.lib.options.stage === 'dev' ? 'development' : 'production',
   module: {

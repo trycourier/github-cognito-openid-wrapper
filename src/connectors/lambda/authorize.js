@@ -2,7 +2,7 @@ const responder = require('./util/responder');
 const controllers = require('../controllers');
 const cognitoStates = require('../states');
 
-module.exports.handler = (event, context, callback) => {
+module.exports.handler = event => new Promise(resolve => {
   const {
     client_id,
     scope,
@@ -10,11 +10,11 @@ module.exports.handler = (event, context, callback) => {
     response_type
   } = event.queryStringParameters;
 
-  controllers(responder(callback)).authorize(
+  controllers(responder(resolve)).authorize(
     client_id,
     scope,
     state,
     response_type,
     cognitoStates
   );
-};
+});
