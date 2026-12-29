@@ -17,18 +17,12 @@ const parseBody = event => {
   return {};
 };
 
-module.exports.handler = (event, context, callback) => {
+module.exports.handler = event => new Promise(resolve => {
   const body = parseBody(event);
   const query = event.queryStringParameters || {};
 
-  logger.debug("body", body);
-  logger.debug("query", query);
-
   const code = body.code || query.code;
   const state = body.state || query.state;
-
-  logger.debug("code", code);
-  logger.debug("state", state);
 
   const redirectUri = `https://${event.headers.Host}/${
     event.requestContext.stage
@@ -36,7 +30,7 @@ module.exports.handler = (event, context, callback) => {
 
   logger.debug("redirectUri", redirectUri);
 
-  controllers(responder(callback)).token(
+  controllers(responder(resolve)).token(
     code,
     state,
     auth.getIssuer(
@@ -45,4 +39,4 @@ module.exports.handler = (event, context, callback) => {
     ),
     redirectUri
   );
-};
+});

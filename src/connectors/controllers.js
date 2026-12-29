@@ -26,7 +26,6 @@ module.exports = respond => ({
     tokenPromise
       .then(token => openid.getUserInfo(token))
       .then(userInfo => {
-        logger.debug('Resolved user infos:', userInfo, {});
         respond.success(userInfo);
       })
       .catch(error => {
@@ -43,21 +42,11 @@ module.exports = respond => ({
       openid
         .getTokens(code, state, host)
         .then(tokens => {
-          logger.debug(
-            'Token for (%s, %s, %s) provided',
-            code,
-            state,
-            host,
-            {}
-          );
           respond.success(tokens);
         })
         .catch(error => {
           logger.error(
-            'Token for (%s, %s, %s) failed: %s',
-            code,
-            state,
-            host,
+            'Token request failed: %s',
             error.message || error,
             {}
           );
@@ -66,10 +55,7 @@ module.exports = respond => ({
     } else {
       const error = new Error('No code supplied');
       logger.error(
-        'Token for (%s, %s, %s) failed: %s',
-        code,
-        state,
-        host,
+        'Token request failed: %s',
         error.message || error,
         {}
       );
