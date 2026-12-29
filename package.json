@@ -19,7 +19,7 @@
     "serverless:deploy": "serverless deploy",
     "serverless:info-verbose": "serverless info --verbose",
     "start": "webpack --watch --display errors-only",
-    "test": "jest --runInBand --coverage",
+    "test": "OPENSSL_CONF=/dev/null jest --runInBand --coverage",
     "test-dev": "jest --runInBand --watch"
   },
   "author": "",
