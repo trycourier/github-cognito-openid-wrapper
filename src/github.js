@@ -5,7 +5,6 @@ const {
   GITHUB_API_URL,
   GITHUB_LOGIN_URL
 } = require('./config');
-const logger = require('./connectors/logger');
 
 const getApiEndpoints = (
   apiBaseUrl = GITHUB_API_URL,
@@ -18,7 +17,6 @@ const getApiEndpoints = (
 });
 
 const check = response => {
-  logger.debug('Checking response: %j', response, {});
   if (response.data) {
     if (response.data.error) {
       throw new Error(
@@ -72,13 +70,6 @@ module.exports = (apiBaseUrl, loginBaseUrl) => {
         // State may not be present, so we conditionally include it
         ...(state && { state })
       };
-
-      logger.debug(
-        'Getting token from %s with data: %j',
-        urls.oauthToken,
-        data,
-        {}
-      );
 
       return axios({
         method: 'post',

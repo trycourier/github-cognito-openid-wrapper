@@ -3,7 +3,6 @@ const logger = require('../../logger');
 module.exports = resolve => ({
   success: response => {
     logger.info('Success response');
-    logger.debug('Response was: ', response);
     resolve({
       statusCode: 200,
       body: JSON.stringify(response),
@@ -24,7 +23,6 @@ module.exports = resolve => ({
   },
   redirect: url => {
     logger.info('Redirect response');
-    logger.debug('Redirect response to %s', url, {});
     resolve({
       statusCode: 302,
       headers: {
