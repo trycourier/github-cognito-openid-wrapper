@@ -34,7 +34,7 @@ provider:
             - "table/${self:service}-${self:custom.stage}-*"
   name: aws
   region: us-east-1
-  runtime: nodejs10.x
+  runtime: nodejs24.x
   stage: dev
 
 custom:

@@ -16,10 +16,8 @@
     "prebuild-dist": "yarn run lint && yarn run test",
     "predeploy": "yarn run build-dist",
     "preinstall": "./scripts/create-key.sh",
-    "prepare": "yarn run snyk-protect",
     "serverless:deploy": "serverless deploy",
     "serverless:info-verbose": "serverless info --verbose",
-    "snyk-protect": "snyk protect",
     "start": "webpack --watch --display errors-only",
     "test": "jest --runInBand --coverage",
     "test-dev": "jest --runInBand --watch"
